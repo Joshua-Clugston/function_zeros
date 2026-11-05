@@ -1,7 +1,7 @@
 
 import numpy as np
 
-def ivt_zeroes(function, interval=[0,1]):
+def ivt(function, interval=[0,1]):
     """"
     Use the Intermediate Value Theorem to determine if the given function
     contains at least one zero on the given interval.
@@ -49,9 +49,9 @@ def func_4(x):
 
 
 
-def approx_zeroes(function, interval=[0,1], epsilon=0.01):
+def ivt_approx_zeroes(function, interval=[0,1], epsilon=0.01):
     
-    init = ivt_zeroes(function, interval) # See if IVT works
+    init = ivt(function, interval) # See if IVT works
     
     guess_x = (interval[0]+interval[1])/2 # Set initial x guess
     guess_y = function(guess_x) # and then guess's corresponding y val
@@ -68,7 +68,7 @@ def approx_zeroes(function, interval=[0,1], epsilon=0.01):
             #print(f"i={i}\t{guess_y > epsilon}")
             sub_int_1, sub_int_2 = split_interval(interval)
             #print(f"Interval={interval} \t Guess={guess_x}, {guess_y}")
-            check = ivt_zeroes(function, sub_int_1)
+            check = ivt(function, sub_int_1)
             
             if check == True:
                 #print("TRUE\tZero found in",sub_int_1)
@@ -85,12 +85,11 @@ def approx_zeroes(function, interval=[0,1], epsilon=0.01):
             else:
                 return check
         #
-        print(f"FINAL GUESS: {guess_x}, {guess_y}\tIterations: {i}")
+        print(f"FINAL GUESS: x={guess_x}, y={guess_y}\nIterations: {i}")
         
         return guess_x
     
     else: # Endpoint yields a zero
-        return init
-    
-    
+        print(f"FINAL GUESS: x={init}, y=0\nIterations: 0")
+        return init   
 #
