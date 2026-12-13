@@ -49,7 +49,7 @@ def func_4(x):
 
 
 
-def ivt_approx_zeroes(function, interval=[0,1], epsilon=0.01):
+def bisection(function, interval=[0,1], epsilon=0.01):
     
     init = ivt(function, interval) # See if IVT works
     
@@ -63,7 +63,7 @@ def ivt_approx_zeroes(function, interval=[0,1], epsilon=0.01):
         i = 0
         #print(f"INITIAL:\nInterval={interval} \t Guess={guess_x}, {guess_y}")
         
-        while abs(guess_y) > epsilon and i<250:
+        while abs(guess_y) > epsilon and i<501:
             i+=1
             #print(f"i={i}\t{guess_y > epsilon}")
             sub_int_1, sub_int_2 = split_interval(interval)
@@ -83,13 +83,16 @@ def ivt_approx_zeroes(function, interval=[0,1], epsilon=0.01):
                 guess_x = (interval[0]+interval[1])/2
                 guess_y = function(guess_x)
             else:
-                return check
+                return (check, i)
         #
-        print(f"FINAL GUESS: x={guess_x}, y={guess_y}\nIterations: {i}")
+        #print(f"FINAL GUESS: x={guess_x}, y={guess_y}\nIterations: {i}")
         
-        return guess_x
+        if i>500:
+            return (guess_x, -1)
+        else:
+            return (guess_x, i)
     
     else: # Endpoint yields a zero
-        print(f"FINAL GUESS: x={init}, y=0\nIterations: 0")
-        return init   
+       # print(f"FINAL GUESS: x={init}, y=0\nIterations: 0")
+        return (init, i)
 #

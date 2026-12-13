@@ -2,7 +2,7 @@
 import numpy as np
 from intermediate_value_theorem import ivt, func_4
 
-def newton(function, interval=[0,1], dx=0.01, epsilon=0.01):
+def newton(function, interval=[0,1], epsilon=0.01):
     """
     Approximates a zero of a function by means of linear approximation. 
     Developed by Isaac Newton.
@@ -11,35 +11,41 @@ def newton(function, interval=[0,1], dx=0.01, epsilon=0.01):
     ----------
     function : a Python-defined function
     interval : a set of two numbers, either int or float
-    dx : a float greater than zero
     epsilon : a float greater than zero
 
     Returns
     -------
-    float : x-value that approximates the function's zero.
+    tuple : x-value that approximates the function's zero and number of iterations
     None: returned only if a zero is not guarenteed on the interval.
     """
     init = ivt(function, interval)
     
     if type(init) in (int, float):
-        print(f"FINAL GUESS: x={init}, y=0\nIterations: 0")
-        return init
+        #print(f"FINAL GUESS: x={init}, y=0\nIterations: 0")
+        return (init, 0)
     
     elif init == False:
-        return None
+        return f"IVT doesn't guarantee zeroes on interval {interval}"
     
     else:
         guess = (interval[0]+interval[1]) / 2
         i = 1
         
-        while abs(function(guess))>epsilon and i<250:
-            dydx = derivative(function,guess,dx)
+        #print(f"ELSE CASE\tGuess is {guess}")
+        
+        while abs(function(guess))>epsilon and i<501:
+            #print(guess)
+            dydx = derivative(function,guess,epsilon)
             guess = guess - (function(guess)/dydx)
             i+=1
         #
         
-        print(f"FINAL GUESS: x={guess}, y={function(guess)}\nIterations: {i}")
-        return guess
+        #print(f"FINAL GUESS: x={guess}, y={function(guess)}\nIterations: {i}")
+        
+        if i>=500:
+            return (guess, -1)
+        else:
+            return (guess, i)
 #
 
 
