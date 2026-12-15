@@ -43,7 +43,7 @@ def newton(function, interval=[0,1], epsilon=0.01):
         #print(f"FINAL GUESS: x={guess}, y={function(guess)}\nIterations: {i}")
         
         if i>=500:
-            return (guess, -1)
+            return (guess, 500)
         else:
             return (guess, i)
 #

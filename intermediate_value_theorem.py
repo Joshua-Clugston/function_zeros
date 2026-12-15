@@ -56,11 +56,13 @@ def bisection(function, interval=[0,1], epsilon=0.01):
     guess_x = (interval[0]+interval[1])/2 # Set initial x guess
     guess_y = function(guess_x) # and then guess's corresponding y val
     
+    i = 0
+    
     if init == False: # If IVT fails, gives result
         return f"IVT cannot guarentee zeroes on the interval {interval}"
     
     elif init == True: # If IVT works, continue
-        i = 0
+        
         #print(f"INITIAL:\nInterval={interval} \t Guess={guess_x}, {guess_y}")
         
         while abs(guess_y) > epsilon and i<501:
@@ -88,7 +90,7 @@ def bisection(function, interval=[0,1], epsilon=0.01):
         #print(f"FINAL GUESS: x={guess_x}, y={guess_y}\nIterations: {i}")
         
         if i>500:
-            return (guess_x, -1)
+            return (guess_x, 500)
         else:
             return (guess_x, i)
     

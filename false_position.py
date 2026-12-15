@@ -53,7 +53,7 @@ def false_position(func, interval=[0,1], epsilon=0.01):
         #
         
         if i>=500:
-            return (guess,-1)
+            return (guess,500)
         else:
             return (guess, i)
         
@@ -73,7 +73,7 @@ Trouble-shooting
 
 def track_false_position(func, interval=[0,1], epsilon=0.01):
     """
-    """
+"""
 
     Parameters
     ----------
@@ -86,7 +86,7 @@ def track_false_position(func, interval=[0,1], epsilon=0.01):
     tuple : x-value that approximates the function's zero and number of iterations
 
     """
-    """
+"""
     x1 = interval[0]
     x2 = interval[1]
     guesses = []
