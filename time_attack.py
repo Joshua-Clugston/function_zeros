@@ -7,6 +7,8 @@ import pandas as pd
 
 def race(func, interval=[0,1], epsilon=0.01):
     
+    print(func)
+    
     ########## Bisection
     start = perf_counter()
     bi_guess = bisection(func, interval, epsilon)
@@ -131,6 +133,13 @@ print(test3)
 
 for col in test3:
     print(f'Sum of {col}: {np.sum(test3[col])}')
+    
+    
+test4 = competition(1000, epsilon=0.0001)
+print(test4)
+
+for col in test4:
+    print(f'Sum of {col}: {np.sum(test4[col])}')
 
 
 """

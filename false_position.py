@@ -67,13 +67,24 @@ def false_position(func, interval=[0,1], epsilon=0.01):
 
 #
 
-"""
 ####################
-Trouble-shooting    
+#Trouble-shooting    
 
 def track_false_position(func, interval=[0,1], epsilon=0.01):
     """
-"""
+    Parameters
+    ----------
+    func : TYPE
+        DESCRIPTION.
+    interval : TYPE, optional
+        DESCRIPTION. The default is [0,1].
+    epsilon : TYPE, optional
+        DESCRIPTION. The default is 0.01.
+
+    Returns
+    -------
+    None.
+
 
     Parameters
     ----------
@@ -84,9 +95,8 @@ def track_false_position(func, interval=[0,1], epsilon=0.01):
     Returns
     -------
     tuple : x-value that approximates the function's zero and number of iterations
-
     """
-"""
+
     x1 = interval[0]
     x2 = interval[1]
     guesses = []
@@ -142,7 +152,7 @@ def track_false_position(func, interval=[0,1], epsilon=0.01):
 
 
 def test_func():
-    return np.poly1d([-8, -6, 8, 4])
+    return np.poly1d([-8, -10, -8, -6, 4, 3])
 
 
 guess, guesses, i = track_false_position(test_func(), [-6,9])
@@ -151,16 +161,16 @@ y_vals = np.apply_along_axis(test_func(), 0, guesses)
 
 
 
-x = np.linspace(-3, 3, 1000)
+x = np.linspace(-5, 3, 1000)
 y = test_func()(x)
 
 plt.plot(x, y)
 plt.show()
 
 fig = plt.figure()
-#plt.xlabel('Width')
-#plt.ylabel('Height')
-ax = fig.gca()
+plt.xlabel('x')
+plt.ylabel('y')
+#ax = fig.gca()
 
 plt.plot(x, y)
 plt.plot(guesses,y_vals, 'ro')
@@ -172,9 +182,9 @@ iters = np.array(range(0,len(guesses)))
 plt.plot(iters, guesses)
 
 
-False Position does indeed converge. However, it may take a while for some
-functions, especially given what epsilon is.
-"""
+# False Position does indeed converge. However, it may take a while for some
+# functions, especially given what epsilon is.
+
 
 
 
